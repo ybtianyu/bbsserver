@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script type="text/javascript" src="/static/tiny_mce/tiny_mce.js"></script>
+  <script>
+/*  tinymce.init({
+    selector: '#content', //id="content"
+	'mode': 'textareas',
+	'theme': 'advanced',
+	'width': 800,
+    'height': 500,
+	image_advtab: true,
+	browser_spellcheck: true,
+	plugins: "table",
+	//toolbar: "table"
+    toolbar: "forecolor backcolor"
+//	plugins : "image, importcss, link, pagebreak, morebreak, textcolor, media, nonbreaking, charmap, fullscreen, table, searchreplace, autocomplete, plugin1, plugin2"
+//	toolbar: [
+ //   'undo redo | styleselect | bold italic | link image',
+ //   'alignleft aligncenter alignright',
+//	'forecolor','table'
+ // ]
+  });*/
+  tinyMCE.init({
+        // General options
+        mode : "textareas",
+        theme : "advanced",
+        plugins : "pagebreak,style,layer,table,save,advhr,advimage,advlink,emotions,iespell,inlinepopups,insertdatetime,preview,media,searchreplace,print,contextmenu,paste,directionality,fullscreen,noneditable,visualchars,nonbreaking,xhtmlxtras,template,wordcount,advlist,autosave",
+ 
+        // Theme options
+        theme_advanced_buttons1 : "save,newdocument,|,bold,italic,underline,strikethrough,|,justifyleft,justifycenter,justifyright,justifyfull,styleselect,formatselect,fontselect,fontsizeselect,fullscreen,code",
+        theme_advanced_buttons2 : "cut,copy,paste,pastetext,|,search,replace,|,bullist,numlist,|,outdent,indent,blockquote,|,undo,redo,|,link,unlink,anchor,image,cleanup,|,insertdate,inserttime,preview,|,forecolor,backcolor",
+        theme_advanced_buttons3 : "tablecontrols,|,hr,removeformat,visualaid,|,sub,sup,|,charmap,emotions,iespell,media,advhr,|,print,|,ltr,rtl",
+ 
+        theme_advanced_toolbar_location : "top",
+        theme_advanced_toolbar_align : "left",
+        theme_advanced_statusbar_location : "bottom",
+        theme_advanced_resizing : true,
+ 
+        // Example content CSS (should be your site CSS)
+        //content_css : "/css/style.css",
+ 
+        template_external_list_url : "lists/template_list.js",
+        external_link_list_url : "lists/link_list.js",
+        external_image_list_url : "lists/image_list.js",
+        media_external_list_url : "lists/media_list.js",
+ 
+        // Style formats
+        style_formats : [
+                {title : 'Bold text', inline : 'strong'},
+                {title : 'Red text', inline : 'span', styles : {color : '#ff0000'}},
+                {title : 'Help', inline : 'strong', classes : 'help'},
+                {title : 'Table styles'},
+                {title : 'Table row 1', selector : 'tr', classes : 'tablerow'}
+        ],
+ 
+        width: '700',
+        height: '400'
+ 
+});
+
+  </script>
+</head>
+
+<body>
+<h1>Edit by Tinymce</h1>
+<input type="file" id="imageFileUpload" style="display: none"/>
+  <form name="bbs_edit" method="post" action = '/web/postbbs/' > <!--action = 'http://192.168.1.108:8000/web/postbbs/' onsubmit="return postbbsdata()"-->
+    Title:<input id="title" type="text" name="title"/>
+	<br>
+    Content:<textarea id="content" name="content">{{content}}</textarea>
+  <br>
+  <input id="groupid" name="groupid" value="{{groupid}}" style="display: none"/>
+	<input type="submit" value="提交"/>
+  </form>
+  
+  <form enctype="multipart/form-data" method="post" action="/web/uploadbbsImg/{{groupid}}/">
+  <input type="file" name="image" />
+  <input type="submit" value="上传图片"/>
+  </form>
+  <form enctype="multipart/form-data" method="post" action="/web/deletebbsImgs/{{groupid}}/">
+    <input type="submit" value="清除图片"/>
+    </form>
+  <!--script type="text/javascript">
+    function postbbsdata() {
+        var title = document.getElementById('title').value;
+        var content = document.getElementById('content').innerHTML;
+        var username = 'tianyu'
+        
+        var formData = new FormData(document.forms.namedItem("bbs_edit"));
+        
+        var xmlHttpRequest = new XMLHttpRequest();
+        
+        xmlHttpRequest.open('post', 'http://192.168.1.108:8000/web/postbbs/');
+        xmlHttpRequest.onload = function(resp) {
+            if (xmlHttpRequest.status == 200) {
+                alert('post success!');
+            } else {
+                alert('Error:' + xmlHttpRequest.status);
+            }
+        };
+        xmlHttpRequest.send(formData);
+    }
+</script-->
+<!--显示已上传的图片-->
+显示已上传的图片
+{% for url in images_url %}
+{{url}}
+<img src = ../../{{url}}/> 
+<!--img src = /web/bbsnewpostedit/../../url-->
+{% endfor %}
+</body>
+</html>

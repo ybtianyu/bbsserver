@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Index</title>
+</head>
+<body>
+<h1>Welcome {{ username }}!</h1>
+<tr>
+{% for group in groups %}
+<th><a href=http://192.168.1.108:8000/web/index/{{group.groupid}}>{{group.groupname}}</a></th>
+{% endfor %}
+</tr>
+<br>
+{{cur_group.groupname}}>{{cur_group.groupid}}
+<br>    
+<form name="bbs_jumppost" method="get" action = '/web/bbsnewpostedit/{{cur_group.groupid}}' > <!--action = 'http://192.168.1.108:8000/web/postbbs/' onsubmit="return postbbsdata()"-->
+
+	<input type="submit" value="发帖"/>
+  </form>
+<tr>
+    <th></th>
+    <th>赏分</th>
+    <th>主题</th>
+    <th>作者</th>
+    <th>回复/查看</th>
+    <th>最后发表</th>
+    <th>管理</th>
+  </tr>
+
+<br>
+<a href="http://192.168.1.108:8000/web/logout">退出</a>
+<br>
+<a href="http://192.168.1.108:8000/web/login">登录</a>
+<br>
+<a href="http://192.168.1.108:8000/web/regist">注册</a>
+</body>
+</html>

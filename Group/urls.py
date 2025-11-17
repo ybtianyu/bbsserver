@@ -1,0 +1,42 @@
+from django.conf.urls import url
+from django.contrib import admin
+import views
+
+urlpatterns = [
+    url(r'^creategroup/$', views.creategroup,name='creategroup'),
+    url(r'^inviteuser/$', views.inviteuser,name='inviteuser'),
+    url(r'^getgroupconfig/$', views.getgroupconfig,name='getgroupconfig'),
+    url(r'^searchgroup/$', views.searchgroup,name='searchgroup'),
+    url(r'^searchgroupoffriend/$', views.searchgroupoffriend,name='searchgroupoffriend'),
+    url(r'^switchprivatepublic/$', views.switchprivatepublic,name='switchprivatepublic'),
+    url(r'^add_friendvisitfrom_group/$', views.add_friendvisitfrom_group,name='add_friendvisitfrom_group'),
+    url(r'^del_friendvisitfrom_group/$', views.del_friendvisitfrom_group,name='del_friendvisitfrom_group'),
+    #url(r'^searchviewablegroup/$', views.searchviewablegroup, name='searchviewablegroup'),
+    #url(r'^searchpublicgroupbyname/$', views.searchpublicgroupbyname, name='searchpublicgroupbyname'),
+    url(r'^searchallgroupbyname/(\d+)/$', views.searchallgroupbyname, name='searchallgroupbyname'),
+    url(r'^searchallgroupbytag/(\d+)/$', views.searchallgroupbytag, name='searchallgroupbytag'),
+    url(r'^attachtag/$', views.attachtag, name='attachtag'),
+    url(r'^detachtag/$', views.detachtag, name='detachtag'),
+    url(r'^getallservertags/$', views.getallservertags, name='getallservertags'),
+    url(r'^joingroup/$', views.joingroup,name='joingroup'),
+    url(r'^removeuserfromgroup/$', views.removeuserfromgroup,name='removeuserfromgroup'),
+    url(r'^exitgroup/$', views.exitgroup,name='exitgroup'),    
+    url(r'^getAllgroups/$', views.getAllgroups,name='getAllgroups'),
+    url(r'^getUsergroups/$', views.getUsergroups,name='getUsergroups'),
+    url(r'^getGroupUsers/(\d+)/$', views.getGroupUsers,name='getGroupUsers'),
+    url(r'^isuseradmin/$', views.isuseradmin,name='isuseradmin'),
+    url(r'^isusermember/$', views.isusermember,name='isusermember'),
+    url(r'^isgroupvisitable/$', views.isgroupvisitable,name='isgroupvisitable'),
+    url(r'^isuserpostful/$', views.isuserpostful,name='isuserpostful'),
+    url(r'^getUnhandledRequests/$', views.getUnhandledRequests,name='getUnhandledRequests'),
+    url(r'^request_join_group/$', views.request_join_group,name='request_join_group'),
+    url(r'^request_friendgroupvisit/$', views.request_friendgroupvisit,name='request_friendgroupvisit'),
+    url(r'^approvejoin/$', views.approvejoin,name='approvejoin'),
+    url(r'^refusejoin/$', views.refusejoin,name='refusejoin'),
+    url(r'^refusefriendgroupvisit/$', views.refusefriendgroupvisit,name='refusefriendgroupvisit'),
+    url(r'^approvefriendgroupvisit/$', views.approvefriendgroupvisit,name='approvefriendgroupvisit'),
+    url(r'^getrecommendGroups/(\d+)/$', views.getrecommendGroups,name='getrecommendGroups'),
+    url(r'^getGroupInfo/$', views.getGroupInfo,name='getGroupInfo'),
+    url(r'^getreferredobjects/$', views.getreferredobjects,name='getreferredobjects'),
+    
+]
